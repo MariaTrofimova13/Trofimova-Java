@@ -5,12 +5,29 @@ public class Main {
 
         //*********Задание 1*********
         Scanner scanner = new Scanner(System.in);
+        int a, b;
 
-        System.out.print("Введите число a: ");
-        int a = scanner.nextInt();
+        while (true) {
+            System.out.print("Введите число a: ");
+            try {
+                a = scanner.nextInt();
+                break;
+            } catch (InputMismatchException e) {
+                System.out.println("Ошибка: Вы ввели не число! Попробуйте снова.");
+                scanner.next();
+            }
+        }
 
-        System.out.print("Введите число b: ");
-        int b = scanner.nextInt();
+        while (true) {
+            System.out.print("Введите число b: ");
+            try {
+                b = scanner.nextInt();
+                break;
+            } catch (InputMismatchException e) {
+                System.out.println("Ошибка: Вы ввели не число! Попробуйте снова.");
+                scanner.next();
+            }
+        }
 
         //Сравнение чисел
         comparisonTwoNumbers(a, b);
@@ -19,8 +36,7 @@ public class Main {
         sum(a, b);
         subtraction(a, b);
         multiplication(a, b);
-        division(a, b);
-
+        division(a, b, scanner);
 
         //*********Задание 2*********
         Scanner scanner2 = new Scanner(System.in);
@@ -50,6 +66,7 @@ public class Main {
             System.out.println("a = b");
         }
     }
+
     static void sum(int a, int b) {
         System.out.println(a + b);
     }
@@ -64,10 +81,29 @@ public class Main {
 
     static void division(int a, int b) {
         if (b == 0) {
-            System.out.println("На ноль делить нельзя");
+            throw new ArithmeticException("На ноль делить нельзя");
         } else {
             double c = (double) a / b;
             System.out.println(c);
+        }
+    }
+
+    static void division(int a, int b, Scanner scanner) {
+        try {
+            division(a, b);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+            while (true) {
+                System.out.print("Введите другое b: ");
+                try {
+                    b = scanner.nextInt();
+                    break;
+                } catch (InputMismatchException err) {
+                    System.out.println("Ошибка: Вы ввели не число! Попробуйте снова.");
+                    scanner.next();
+                }
+            }
+            division(a, b, scanner);
         }
     }
 
